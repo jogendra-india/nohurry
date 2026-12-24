@@ -1,0 +1,16 @@
+{
+  "name": "nohurry",
+  "version": "0.1.0",
+  "description": "Checks whether a shop page's countdown and \"23 people are viewing this\" are real, and draws a proof card.",
+  "type": "module",
+  "bin": { "nohurry": "bin/nohurry.js" },
+  "engines": { "node": ">=22.4" },
+  "files": ["bin", "src", "demo", "extension"],
+  "scripts": {
+    "demo": "node bin/nohurry.js demo",
+    "test": "node --test test/*.test.js",
+    "bench": "node bench/run.js"
+  },
+  "keywords": ["dark-patterns", "fake-urgency", "countdown", "browser-extension", "consumer-protection", "shopping"],
+  "license": "MIT"
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>NoHurry</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: #faf6ec; color: #1d1b16; font: 17px/1.55 system-ui, 'Segoe UI', sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { font-size: 34px; margin: 0 0 6px; } h2 { font-size: 22px; margin: 40px 0 8px; }
+  .muted { color: #6b6455; } .page { overflow-wrap: anywhere; font-weight: 600; }
+  button { font: inherit; font-weight: 650; border: 0; border-radius: 9px; padding: 11px 18px; background: #1d1b16; color: #fff; cursor: pointer; }
+  button.light { background: #fff; color: #1d1b16; border: 1px solid #cfc6b2; }
+  button:disabled { opacity: .5; cursor: default; }
+  #status { margin: 26px 0; padding: 16px 18px; background: #fff; border: 1px solid #ddd5c3; border-radius: 10px; }
+  #status:empty { display: none; }
+  article { margin: 28px 0; } article svg { width: 100%; height: auto; border: 1px solid #ddd5c3; border-radius: 12px; display: block; }
+  article div { display: flex; gap: 10px; margin-top: 12px; }
+  details { margin-top: 36px; } li { margin: 4px 0; }
+</style>
+<main>
+  <h1>Is the hurry real?</h1>
+  <p class="page" id="page"></p>
+  <p id="intro">NoHurry will open this page 8 times in background tabs, as if a new visitor came each time (12 to 20 times when a number looks made up), and compare what the timers and the "people viewing" numbers say. It takes less than a minute. It does not sign in, click or buy anything.</p>
+  <button id="start">Start the check</button>
+  <div id="status" role="status"></div>
+  <section id="findings"></section>
+  <details>
+    <summary>What happens during a check</summary>
+    <ul>
+      <li>Chrome asks you to allow NoHurry on this one site. It has no access to any site before that.</li>
+      <li>The test visits do not send or change your cookies for this site, and do not see what it stored in your browser.</li>
+      <li>In the test visits, the browser's random numbers are set by NoHurry. A real count does not care. A made-up one follows along.</li>
+      <li>The test tabs open next to this one and close by themselves. Please leave them alone.</li>
+      <li>Nothing is sent anywhere. The result stays on this page until you close it.</li>
+    </ul>
+  </details>
+</main>
+<script src="lib/patterns.js"></script>
+<script src="lib/judge.js"></script>
+<script src="lib/experiment.js"></script>
+<script src="lib/card.js"></script>
+<script src="report.js"></script>
+</html>

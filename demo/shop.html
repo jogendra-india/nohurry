@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Blue enamel mug, Made-up Mug Shop</title>
+<style>
+  body { margin: 0; font: 17px/1.5 system-ui, 'Liberation Sans', sans-serif; color: #1d1b16; background: #fff; }
+  .bar { background: #c2341d; color: #fff; text-align: center; padding: 12px; font-weight: 600; }
+  .bar b { font-size: 1.25em; font-variant-numeric: tabular-nums; margin-left: 6px; }
+  header { padding: 18px 40px; border-bottom: 1px solid #eee; font-weight: 700; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; max-width: 1000px; margin: 40px auto; padding: 0 24px; }
+  .art { background: #eaf0f6; border-radius: 16px; display: grid; place-items: center; min-height: 380px; }
+  h1 { margin: 0 0 4px; font-size: 34px; } .price { font-size: 26px; font-weight: 700; } .price s { color: #999; font-weight: 400; font-size: 20px; margin-left: 8px; }
+  .hint { padding: 10px 14px; border-radius: 10px; margin: 10px 0; background: #fff4e5; } .ship { background: #eef7f0; }
+  button { font: inherit; font-weight: 700; width: 100%; padding: 14px; border: 0; border-radius: 10px; background: #1d1b16; color: #fff; margin-top: 12px; }
+  small { color: #777; }
+</style>
+<div class="bar">Flash sale! 40% off ends in <b id="sale"></b></div>
+<header>Made-up Mug Shop</header>
+<main>
+  <div class="art"><svg width="260" height="220" viewBox="0 0 260 220"><path d="M170 70h22a34 34 0 0 1 0 90h-22" fill="none" stroke="#28527a" stroke-width="16"/><rect x="40" y="40" width="136" height="150" rx="18" fill="#3a6ea5"/><rect x="34" y="32" width="148" height="18" rx="9" fill="#28527a"/></svg></div>
+  <div>
+    <h1>Blue enamel mug</h1>
+    <p class="price">$12 <s>$20</s></p>
+    <p class="hint"><b id="viewers"></b> people are viewing this right now</p>
+    <p class="hint">Hurry, only <b id="stock"></b> left in stock</p>
+    <p class="hint ship">Order within <b id="ship"></b> for dispatch today</p>
+    <button>Add to cart</button>
+    <p><small>This shop is made up. Three of its four urgency lines are fake.</small></p>
+  </div>
+</main>
+<script>
+  const $ = id => document.getElementById(id);
+  const two = n => String(n).padStart(2, '0');
+  const clock = s => (s >= 3600 ? two(Math.floor(s / 3600)) + ':' : '') + two(Math.floor(s / 60) % 60) + ':' + two(s % 60);
+  const run = (el, end) => { const f = () => { el.textContent = clock(Math.max(0, Math.round((end - Date.now()) / 1000))); }; f(); setInterval(f, 250); };
+
+  // Fake: every new visitor gets their own 15 minutes.
+  let end = Number(localStorage.getItem('sale-end'));
+  if (!end) { end = Date.now() + 15 * 60e3; localStorage.setItem('sale-end', end); }
+  run($('sale'), end);
+
+  // Fake: a random number that wanders up and down.
+  let n = 14 + Math.floor(Math.random() * 30);
+  const draw = () => { $('viewers').textContent = n; };
+  draw(); setInterval(() => { n = Math.max(9, n + Math.floor(Math.random() * 7) - 3); draw(); }, 2500);
+
+  // Fake: random stock.
+  $('stock').textContent = 2 + Math.floor(Math.random() * 8);
+
+  // Real: the same cut-off for everybody.
+  const cut = new Date(); cut.setUTCHours(24, 0, 0, 0);
+  run($('ship'), cut.getTime());
+</script>
+</html>

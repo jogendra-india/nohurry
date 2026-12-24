@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "NoHurry",
+  "version": "0.1.0",
+  "description": "Checks whether a shop page's countdown and \"23 people are viewing this\" are real, and draws a proof card.",
+  "minimum_chrome_version": "120",
+  "icons": { "128": "icons/128.png" },
+  "action": { "default_title": "Check this page", "default_icon": "icons/128.png" },
+  "background": { "service_worker": "open-report.js" },
+  "permissions": ["activeTab", "scripting", "declarativeNetRequestWithHostAccess"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"]
+}

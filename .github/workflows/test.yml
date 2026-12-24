@@ -1,0 +1,18 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # Branded Chrome no longer loads an unpacked extension from the command line.
+      - run: npx --yes @puppeteer/browsers install chrome@stable --path "$RUNNER_TEMP/chrome"
+      # Ubuntu blocks Chrome's sandbox for programs outside the system folders.
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: CHROME_PATH=$(find "$RUNNER_TEMP/chrome" -name chrome -type f) npm test
+      - run: node bench/simulate.js
