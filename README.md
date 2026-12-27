@@ -71,7 +71,7 @@ Measured on 25 made-up pages whose truth is known, four times each, with `node b
 
 These pages were written for this test, by the same person as the tool. They show that the method works, not how often real shops do this. **NoHurry has not been measured on real shops.**
 
-A real count that moves quickly could match the pattern by luck. In a simulation of 100,000 checks for each of ten kinds of honest count, the worst kind was wrongly accused in less than 0.05% (`node bench/simulate.js 100000`).
+A real count that moves quickly could match the pattern by luck. In a simulation of a million checks for each of ten kinds of honest count, the worst kind was wrongly accused about once in 2,000 checks (`node bench/simulate.js` repeats it with fewer checks).
 
 ## What it cannot do
 
